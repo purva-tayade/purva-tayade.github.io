@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+}
+
+@theme {
+  --color-paper: #fbfaf6;
+  --color-ink: #18181b;
+  --color-brand-50: #fefce8;
+  --color-brand-100: #fef9c3;
+  --color-brand-200: #fef08a;
+  --color-brand-300: #fde047;
+  --color-brand-400: #facc15;
+  --color-brand-500: #eab308;
+  --color-brand-700: #a16207;
+  --color-brand-800: #854d0e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-brand-200);
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-5xl px-6;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.14em] text-neutral-500 uppercase;
+  }
+  .display {
+    @apply font-display font-normal tracking-tight;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-neutral-200 bg-white px-2.5 py-0.5 text-xs font-medium text-neutral-600;
+  }
+  .card {
+    @apply rounded-2xl border border-neutral-200/80 bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04)];
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-5 py-2.5 text-sm font-medium text-ink transition hover:border-neutral-400
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500;
+  }
+  .prose-case p {
+    @apply mt-4 leading-relaxed text-neutral-700;
+  }
+  .prose-case ul {
+    @apply mt-4 space-y-2 text-neutral-700;
+  }
+  .prose-case li {
+    @apply relative pl-5 leading-relaxed before:absolute before:top-[0.7em] before:left-0 before:size-1.5 before:rounded-full before:bg-brand-400;
+  }
+  .prose-case strong {
+    @apply font-semibold text-ink;
+  }
+  .prose-case a {
+    @apply font-medium text-brand-800 underline decoration-brand-300 underline-offset-2 hover:decoration-brand-500;
+  }
+}
