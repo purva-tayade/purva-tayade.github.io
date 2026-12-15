@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CaseHeader, Callout, Figure, NextProject, Section, Stats } from "@/components/case-study";
+import { CaseHeader, Figure, NextProject, Section, Stats } from "@/components/case-study";
 import { Pipeline } from "@/components/pipeline";
 
 export const metadata: Metadata = {
@@ -98,10 +98,6 @@ export default function SidequestCase() {
           agents found 8 postings in 10 runs and took over an hour each, at about half the cost of tailoring. Web
           search will move to a weekly run that only looks for new boards.
         </p>
-        <Callout>
-          Keyword match is sidequest's own score for how closely a resume uses a posting's wording. It isn't a
-          measure of interviews, and I don't claim time saved until I've timed the manual baseline.
-        </Callout>
       </Section>
 
       <Figure src="/work/sidequest/tailor.jpg" alt="Tailor a job page with a job link field"
