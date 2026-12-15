@@ -8,6 +8,8 @@ export const metadata: Metadata = {
 };
 
 const REPO = "https://github.com/purva-tayade/sidequest";
+const LIVE = "https://sidequest-kappa-six.vercel.app";
+const LINK = "font-medium underline decoration-brand-300 underline-offset-2";
 
 export default function SidequestCase() {
   return (
@@ -20,7 +22,11 @@ export default function SidequestCase() {
           { label: "Role", value: "Product owner and sole builder" },
           { label: "Stack", value: "Python, Claude agents, Next.js, Postgres, Playwright" },
           { label: "Status", value: "In daily use since Dec 2026" },
-          { label: "Code", value: <a href={REPO} target="_blank" rel="noreferrer" className="font-medium underline decoration-brand-300 underline-offset-2">GitHub ↗</a> },
+          { label: "Links", value: <>
+            <a href={REPO} target="_blank" rel="noreferrer" className={LINK}>Code on GitHub ↗</a><br />
+            <a href={LIVE} target="_blank" rel="noreferrer" className={LINK}>Live site ↗</a>{" "}
+            <span className="text-neutral-500">(password-protected)</span>
+          </> },
         ]}
       />
 
