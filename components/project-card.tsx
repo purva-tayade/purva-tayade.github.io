@@ -5,8 +5,8 @@ import type { Project } from "@/lib/site";
 
 export function ProjectCard({ p }: { p: Project }) {
   return (
-    <Link href={`/work/${p.slug}`}
-      className="card group grid overflow-hidden transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-12px_rgb(0_0_0/0.18)] md:grid-cols-[1.15fr_1fr]">
+    <article
+      className="card group relative grid overflow-hidden transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-12px_rgb(0_0_0/0.18)] md:grid-cols-[1.15fr_1fr]">
       <div className="relative min-h-56 overflow-hidden border-b border-neutral-100 bg-gradient-to-br from-brand-100 via-brand-50 to-white md:border-r md:border-b-0">
         {p.image ? (
           <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height}
@@ -34,10 +34,18 @@ export function ProjectCard({ p }: { p: Project }) {
           ))}
         </dl>
         <div className="mt-5 flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
-        <span className="mt-6 text-sm font-semibold text-ink">
-          Read the case study <span className="inline-block transition group-hover:translate-x-1">→</span>
-        </span>
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          {/* The case-study link covers the whole card; the demo button sits above it. */}
+          <Link href={`/work/${p.slug}`} className="text-sm font-semibold text-ink after:absolute after:inset-0 after:content-['']">
+            Read the case study <span className="inline-block transition group-hover:translate-x-1">→</span>
+          </Link>
+          {p.demo && (
+            <a href={p.demo} target="_blank" rel="noreferrer" className="btn-ghost relative z-10 px-4 py-2">
+              Live demo ↗
+            </a>
+          )}
+        </div>
       </div>
-    </Link>
+    </article>
   );
 }

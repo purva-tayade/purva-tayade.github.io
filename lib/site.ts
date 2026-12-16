@@ -28,12 +28,14 @@ export type Project = {
   tags: string[];
   stats: { value: string; label: string }[];
   image?: { src: string; alt: string; width: number; height: number };
+  demo?: string;
 };
 
 export const projects: Project[] = [
   {
     slug: "sidequest",
     title: "sidequest",
+    demo: "https://sidequest-kappa-six.vercel.app/demo",
     tagline: "Multi-agent job search for visa-sponsored roles",
     summary:
       "A team of AI agents that finds recent jobs from employers that sponsor visas, checks the sponsorship " +

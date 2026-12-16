@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CaseHeader, Callout, NextProject, Section, Stats } from "@/components/case-study";
+import { CaseHeader, NextProject, Section, Stats } from "@/components/case-study";
 import { Pipeline, RAG_STEPS } from "@/components/pipeline";
 
 export const metadata: Metadata = {
@@ -70,10 +70,6 @@ export default function LangchainCase() {
           put effort and measurement: test retrieval quality on real questions first, show sources so users can check
           answers, and let the model say it doesn't know.
         </p>
-        <Callout>
-          I built this while working through DeepLearning.AI's <em>LangChain: Chat with Your Data</em> course, using
-          its CS229 lecture transcript as the test document.
-        </Callout>
       </Section>
 
       <NextProject href="/work/sidequest" title="sidequest" />
